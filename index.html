@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>散场早报 · AFTER CREDITS DAILY</title>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --paper-alt: #f4f4f2;
+      --ink: #0a0a0a;
+      --ink-muted: #525252;
+      --rule: #0a0a0a;
+      --rule-light: #d4d4d4;
+      --invert-bg: #0a0a0a;
+      --invert-fg: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --paper: #0a0a0a;
+      --paper-alt: #141414;
+      --ink: #f5f5f5;
+      --ink-muted: #a3a3a3;
+      --rule: #f5f5f5;
+      --rule-light: #303030;
+      --invert-bg: #f5f5f5;
+      --invert-fg: #0a0a0a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 22px 72px;
+    }
+
+    /* Avant-Garde Newspaper Masthead */
+    .masthead {
+      border-top: 5px solid var(--rule);
+      border-bottom: 1.5px solid var(--rule);
+      padding: 18px 0 14px;
+      margin-bottom: 4px;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-light);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-center {
+      text-align: center;
+      padding: 20px 0 14px;
+    }
+
+    .masthead-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(38px, 6vw, 64px);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      line-height: 1.08;
+    }
+
+    .masthead-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .masthead-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 3px solid var(--rule);
+      margin-bottom: 24px;
+      font-size: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mono {
+      cursor: pointer;
+      border: 1.5px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mono:hover,
+    .btn-mono.active {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    /* Top Headline Banner */
+    .headline-band {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-bottom: 3px solid var(--rule);
+      padding-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    .lead-main {
+      padding-right: 28px;
+      border-right: 1.5px solid var(--rule);
+    }
+
+    .lead-side {
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .headline-band { grid-template-columns: 1fr; }
+      .lead-main { padding-right: 0; border-right: none; padding-bottom: 20px; border-bottom: 1.5px solid var(--rule); }
+      .lead-side { padding-left: 0; padding-top: 20px; }
+    }
+
+    .kicker {
+      display: inline-block;
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 2px 8px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .lead-main h1 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .lead-main p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .lead-side h2 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .lead-side p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ext-link {
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--rule);
+      padding-bottom: 1px;
+    }
+
+    .ext-link:hover {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      padding: 1px 4px;
+    }
+
+    /* Filter & Search Strip */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0 18px;
+      border-bottom: 1.5px solid var(--rule);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .search-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .search-input {
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-size: 13px;
+      width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus { background: var(--paper-alt); }
+
+    .count-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    /* Dual-Column Side-by-Side Layout */
+    .columns {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0;
+      align-items: start;
+    }
+
+    .columns.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .col-domestic {
+      padding-right: 28px;
+      border-right: 2px solid var(--rule);
+    }
+
+    .columns.single-col .col-domestic {
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .col-intl {
+      padding-left: 28px;
+    }
+
+    .columns.single-col .col-intl {
+      padding-left: 0;
+    }
+
+    @media (max-width: 860px) {
+      .columns { grid-template-columns: 1fr; }
+      .col-domestic { padding-right: 0; border-right: none; margin-bottom: 32px; }
+      .col-intl { padding-left: 0; }
+    }
+
+    .col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 3px solid var(--rule);
+      border-bottom: 1.5px solid var(--rule);
+      padding: 10px 0;
+      margin-bottom: 6px;
+    }
+
+    .col-header h2 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .col-header span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Story Rows */
+    .story {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .story:last-child {
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    .story-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .story-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid var(--rule);
+      padding: 0 5px;
+      line-height: 1.5;
+    }
+
+    .story-cat {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .story h3 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .story p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Monochrome Reference Boxes in Right Column */
+    .ref-box {
+      margin-top: 28px;
+      border: 2px solid var(--rule);
+      padding: 18px;
+      background: var(--paper-alt);
+    }
+
+    .ref-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .ref-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dotted var(--rule-light);
+    }
+
+    .ref-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .mono-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .subscribe-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .subscribe-form input {
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .subscribe-form button {
+      cursor: pointer;
+      border: 1.5px solid var(--rule);
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .subscribe-msg {
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .empty-state {
+      border: 1.5px dashed var(--rule);
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 3px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>NO. 001 · 每日 07:00 出刊</span>
+        <span>国内 20 条 · 国外 10 条 · 共 30 条</span>
+        <span>2026 年 12 月 3 日 · 星期四</span>
+      </div>
+      <div class="masthead-center">
+        <div class="masthead-title">散场早报</div>
+        <div class="masthead-sub">AFTER CREDITS DAILY · CINEMA DISPATCH</div>
+      </div>
+    </header>
+
+    <div class="masthead-bar">
+      <div class="bar-left">
+        <span>今日聚焦：美国国家评论协会奖揭晓 · 贺岁档票房破 1.4 亿 · 《复联 5》上海盛典</span>
+      </div>
+      <div class="bar-right">
+        <button class="btn-mono" id="themeToggle" type="button">反色暗房模式</button>
+      </div>
+    </div>
+
+    <!-- Top Headline Band -->
+    <section class="headline-band">
+      <article class="lead-main">
+        <span class="kicker">今日重磅头条 · 颁奖季</span>
+        <h1>2026 美国国家评论协会奖揭晓：《挽救计划》包揽最佳影片、最佳导演与最佳改编剧本</h1>
+        <p>
+          拥有百年历史的美国国家评论协会奖（NBR）于 12 月 2 日公布年度获奖名单：菲尔·罗德与克里斯托弗·米勒执导的科幻片《挽救计划》（Project Hail Mary）成为最大赢家，一举拿下最佳影片、最佳导演与最佳改编剧本三项核心大奖；约翰·马尔科维奇（《Wild Horse Nine》）与桑德拉·惠勒（《Rose》）分获最佳男女主角，斯嘉丽·约翰逊获最佳女配角，莱卡定格动画《Wildwood》摘得最佳动画长片。
+        </p>
+        <div class="meta-line">
+          <span>Next Best Picture · 2026-12-03</span>
+          <a class="ext-link" href="https://nextbestpicture.com/the-2026-national-board-of-review-nbr-winners/" target="_blank" rel="noopener noreferrer">阅读完整榜单 ↗</a>
+        </div>
+      </article>
+
+      <div class="lead-side">
+        <article>
+          <span class="kicker">国内焦点 · 贺岁档</span>
+          <h2>2026 贺岁档票房达 1.4 亿元，超 50 部中外新片角逐年末 35 天</h2>
+          <p>
+            灯塔专业版数据显示，截至 12 月 1 日 12 时贺岁档票房已达 1.4 亿元、出票 371.36 万张；迪士尼定于 12 月 10 日在上海举办《复仇者联盟 5》影迷盛典，《沙丘 3》定档跨年夜公映。
+          </p>
+          <div class="meta-line">
+            <span>甘肃日报 / 新蓝网 · 12-03</span>
+            <a class="ext-link" href="https://gansu.gansudaily.com.cn/system/2026/12/03/031467864.shtml" target="_blank" rel="noopener noreferrer">查看报道 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="filter-group" role="tablist" aria-label="区域切换">
+        <button class="btn-mono active" data-filter="all" type="button">双栏对照 (30)</button>
+        <button class="btn-mono" data-filter="domestic" type="button">只看国内 (20)</button>
+        <button class="btn-mono" data-filter="intl" type="button">只看国外 (10)</button>
+      </div>
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="search" placeholder="检索片名、导演、影展或关键词..." />
+        <span class="count-label" id="countLabel">当前显示 30 条</span>
+      </div>
+    </div>
+
+    <!-- Dual-Column Main Body -->
+    <main class="columns" id="columnsWrap">
+      <!-- LEFT COLUMN: DOMESTIC 20 -->
+      <section class="col-domestic" id="domesticCol">
+        <div class="col-header">
+          <h2>国内电影资讯</h2>
+          <span>DOMESTIC · 20 ITEMS</span>
+        </div>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">01</span><span class="story-cat">贺岁档票房</span></div>
+          <h3>2026 贺岁档票房达 1.4 亿元，超 50 部中外新片扎堆 35 天档期</h3>
+          <p>灯塔专业版数据显示，截至 12 月 1 日 12 时，2026 贺岁档（11 月 27 日–12 月 31 日）总票房已达 1.4 亿元，出票 371.36 万张，平均票价 37.5 元。</p>
+          <div class="meta-line"><span>甘肃日报 / 兰州晚报 · 12-03</span><a class="ext-link" href="https://gansu.gansudaily.com.cn/system/2026/12/03/031467864.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">02</span><span class="story-cat">大盘数据</span></div>
+          <h3>2026 全国电影年度总票房达 323.18 亿元，岁末档期热度回升</h3>
+          <p>杭州日报援引灯塔专业版数据称，截至 11 月 29 日 15 时，2026 年全国电影年度票房已达 323.18 亿元，多类型新片接棒冲刺年末收官。</p>
+          <div class="meta-line"><span>浙江新闻 / 杭州日报 · 12-02</span><a class="ext-link" href="https://zjnews.zjol.com.cn/zjnews/202612/t20261202_32063326.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">03</span><span class="story-cat">重磅宣发</span></div>
+          <h3>《复仇者联盟 5》12 月 10 日上海办影迷盛典，小罗伯特·唐尼将来华</h3>
+          <p>迪士尼定于 12 月 10 日在上海举办影迷盛典，小罗伯特·唐尼、克里斯·埃文斯、海姆斯沃斯与凯文·费奇将到场互动；该片淘票票想看超 130 万，12 月 16 日内地领先北美两天上映。</p>
+          <div class="meta-line"><span>新蓝网 · 12-01</span><a class="ext-link" href="https://www.cztv.com/newsDetail/920500" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">04</span><span class="story-cat">重磅定档</span></div>
+          <h3>《沙丘 3》定档 12 月 31 日跨年公映，《沙丘 1/2》IMAX 重映预热</h3>
+          <p>维伦纽瓦“沙丘”三部曲终章锁定跨年夜中国内地上映，《沙丘》《沙丘 2》已分别自 11 月 27 日、12 月 4 日起以 IMAX 与 CINITY 规格重映，打造“沙丘月”。</p>
+          <div class="meta-line"><span>甘肃日报 · 12-03</span><a class="ext-link" href="https://gansu.gansudaily.com.cn/system/2026/12/03/031467864.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">05</span><span class="story-cat">动画出海</span></div>
+          <h3>中国动画电影出海升温，《落凡尘》全球 40 国上映、《火凤重天》获奖</h3>
+          <p>新华社报道聚焦国产动画海外表现：《落凡尘》已在全球 40 个国家和地区上映，《火凤重天》摘得中美电影节“金天使奖”最佳动画电影，东方美学出海步伐提速。</p>
+          <div class="meta-line"><span>新华社 · 12-02</span><a class="ext-link" href="https://www.aksxw.com/sy/rdxw/gn/202612/t20261202_37482322.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">06</span><span class="story-cat">国产动画</span></div>
+          <h3>动画电影《西游记之真假美猴王》12 月 5 日上映，再现悟空六耳对决</h3>
+          <p>取材经典西游桥段的国产动画长片定档 12 月 5 日，聚焦悟空与五百年前旧识六耳重逢后的情义与冲突，主打合家欢神话奇观赛道。</p>
+          <div class="meta-line"><span>甘肃日报 · 12-03</span><a class="ext-link" href="https://gansu.gansudaily.com.cn/system/2026/12/03/031467864.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">07</span><span class="story-cat">国产动画</span></div>
+          <h3>《姜子牙》导演程腾历时六年打造探案动画喜剧《大唐妖探》亮相</h3>
+          <p>程腾与黄珉联合执导，构建“机关长安城”世界观，讲述狼妖实习捕快阿萨与天才侦探狄少联手破案的奇幻喜剧故事，本周正式登陆院线。</p>
+          <div class="meta-line"><span>联合早报 · 12-03</span><a class="ext-link" href="https://www.zaobao.com.sg/entertainment/story20261203-10086291" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">08</span><span class="story-cat">国产科幻</span></div>
+          <h3>国产 AI 温情科幻《蔓延》12 月 4 日上映，机器人视角演绎寻母之旅</h3>
+          <p>影片讲述被植入人类记忆芯片的 AI 机器人“曼宝宝”恢复记忆后踏上寻母之路，在岁末硬核科幻大片之外提供细腻的人文思考。</p>
+          <div class="meta-line"><span>新蓝网 · 12-01</span><a class="ext-link" href="https://www.cztv.com/newsDetail/920500" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">09</span><span class="story-cat">贺岁喜剧</span></div>
+          <h3>郭富城主演温情喜剧《请不走的门神》登陆 12 月贺岁档</h3>
+          <p>讲述年关将至债主武争良上门讨债，却意外成为两个小学生“临时家长”的啼笑皆非故事，以市井烟火与亲情温暖回应岁末观影需求。</p>
+          <div class="meta-line"><span>浙江新闻 · 12-02</span><a class="ext-link" href="https://zjnews.zjol.com.cn/zjnews/202612/t20261202_32063326.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">10</span><span class="story-cat">现实题材</span></div>
+          <h3>改编自真实人生经历，浙江出品《活久久》定档 12 月 31 日上映</h3>
+          <p>影片改编自“霍九九”真实故事，融合摇滚、公路与爱情三重元素，记录年轻夫妻在命运考验面前以乐观与真诚直面无常的选择。</p>
+          <div class="meta-line"><span>浙江新闻 · 12-02</span><a class="ext-link" href="https://zjnews.zjol.com.cn/zjnews/202612/t20261202_32063326.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">11</span><span class="story-cat">现实题材</span></div>
+          <h3>冬奥留守儿童合唱团故事《马兰花开的声音》贺岁档温暖献映</h3>
+          <p>取材 2022 北京冬奥会 44 名河北阜平留守儿童站上鸟巢用希腊语唱响《奥林匹克颂》的真实经历，该片刚获第 39 届金鸡奖最佳儿童片奖。</p>
+          <div class="meta-line"><span>甘肃日报 · 12-03</span><a class="ext-link" href="https://gansu.gansudaily.com.cn/system/2026/12/03/031467864.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">12</span><span class="story-cat">青春爱情</span></div>
+          <h3>热门小说改编电影《偷偷藏不住》瞄准年轻观众登陆贺岁档</h3>
+          <p>改编自同名高人气小说，讲述跨越数年的青春暗恋心事，作为档期内少有的纯爱类型片，精准切入年轻群体岁末观影市场。</p>
+          <div class="meta-line"><span>甘肃日报 · 12-03</span><a class="ext-link" href="https://gansu.gansudaily.com.cn/system/2026/12/03/031467864.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">13</span><span class="story-cat">纪录电影</span></div>
+          <h3>杭州导演祝新纪录片《凤凰山下·词》热映，携手小克寻访苏轼词韵</h3>
+          <p>11 月 28 日上映的纪录电影《凤凰山下·词》从杭州凤凰山出发，追寻苏轼《江城子》原始发音与旋律，呈现创作者对历史与故乡的诗意重构。</p>
+          <div class="meta-line"><span>浙江新闻 · 12-02</span><a class="ext-link" href="https://zjnews.zjol.com.cn/zjnews/202612/t20261202_32063326.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">14</span><span class="story-cat">国产动画</span></div>
+          <h3>纪念长征胜利 90 周年，动画电影《灰耳朵也是勇士》12 月上映</h3>
+          <p>以一匹驮着电台与密码本的小马“灰耳朵”的独特视角切入长征征途，用更贴近青少年观众的动画语言讲述勇气与战友情谊。</p>
+          <div class="meta-line"><span>央视新闻 · 11-30</span><a class="ext-link" href="https://news.cctv.com/2026/11/30/ARTIdQ9ZX2XD9kCdI5G6dkDL261130.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">15</span><span class="story-cat">公路治愈</span></div>
+          <h3>云南风光治愈片《像风一样自由》贺岁档公映，多民族元素亮相银幕</h3>
+          <p>讲述都市女孩伊娜与旅行主播古兵在云南结伴同行的荒诞爆笑旅程，将藏族等多民族服饰、音乐与自然风光融入心理治愈叙事。</p>
+          <div class="meta-line"><span>福州新闻网 · 11-26</span><a class="ext-link" href="https://m.fznews.com.cn/gngj/20261126/T5W3SFx4CN.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">16</span><span class="story-cat">动作新片</span></div>
+          <h3>动作片《狼牙行动》定档 12 月，退伍侦察兵境外孤身营救人质</h3>
+          <p>聚焦退伍侦察兵尊言在境外卷入冲突后组建临时小队营救同伴、洗刷污名并与不法团伙展开高强度对抗的硬核动作故事。</p>
+          <div class="meta-line"><span>央视新闻 · 11-30</span><a class="ext-link" href="https://news.cctv.com/2026/11/30/ARTIdQ9ZX2XD9kCdI5G6dkDL261130.shtml" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">17</span><span class="story-cat">香港院线</span></div>
+          <h3>香港影院 12 月 2 日排片榜：《饥饿游戏前传》与《魔法师的秘密王国》领跑</h3>
+          <p>12 月 2 日全港共排映 1,559 场，《饥饿游戏前传：黎明反击》（192 场）、《魔法师的秘密王国》（172 场）与《非常外父 4》（167 场）位列排片前三。</p>
+          <div class="meta-line"><span>HK Movie · 12-02</span><a class="ext-link" href="https://hkmovie6.com/boxOffice" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">18</span><span class="story-cat">影人动向</span></div>
+          <h3>导演许宏宇公开邀约杨紫拍末日求生戏引热议，暂未立项官宣</h3>
+          <p>导演许宏宇日前公开表达想与杨紫合作末日求生题材引发讨论；截至 12 月 2 日杨紫方面尚未公开回应，项目目前仍处于导演构想阶段。</p>
+          <div class="meta-line"><span>中华网娱乐 · 12-02</span><a class="ext-link" href="https://ent.china.com/movie/newszh/11005281/20261202/49929957.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">19</span><span class="story-cat">网络新片</span></div>
+          <h3>爱奇艺 12 月 3–4 日上新动作片《怒火觉醒》与美食纪录片《烟火中国》</h3>
+          <p>流媒体片单持续扩容，《怒火觉醒》于 12 月 3 日上线，聚焦重庆及全国市井老店的人文美食纪录片《烟火中国》与悬疑片《中国十大诡案》12 月 4 日接棒上线。</p>
+          <div class="meta-line"><span>爱奇艺新片预告 · 12-03</span><a class="ext-link" href="http://www.iqiyi.com/newonline" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="domestic">
+          <div class="story-meta"><span class="story-num">20</span><span class="story-cat">华语奖项</span></div>
+          <h3>第 39 届金鸡奖完整榜单回顾：《南京照相馆》夺最佳故事片，梁家辉高叶封帝后</h3>
+          <p>金鸡奖共颁出 20 项大奖：郑大圣凭《密档》获最佳导演，梁家辉（《捕风追影》）、高叶（《南京照相馆》）分获最佳男女主，《浪浪山小妖怪》摘得最佳动画片。</p>
+          <div class="meta-line"><span>凤凰网 / 海峡导报 · 11-11</span><a class="ext-link" href="https://news.ifeng.com/c/8xxZ1Phc29D" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: INTERNATIONAL 10 + EDITORIAL BOXES -->
+      <section class="col-intl" id="intlCol">
+        <div class="col-header">
+          <h2>国外电影资讯</h2>
+          <span>GLOBAL · 10 ITEMS</span>
+        </div>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">01</span><span class="story-cat">颁奖季重磅</span></div>
+          <h3>2026 美国国家评论协会奖揭晓：《挽救计划》夺最佳影片与最佳导演</h3>
+          <p>菲尔·罗德与克里斯托弗·米勒执导的《挽救计划》包揽最佳影片、导演及改编剧本三奖；约翰·马尔科维奇与桑德拉·惠勒分获最佳男女主，莱卡《Wildwood》获最佳动画。</p>
+          <div class="meta-line"><span>Next Best Picture · 12-03</span><a class="ext-link" href="https://nextbestpicture.com/the-2026-national-board-of-review-nbr-winners/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">02</span><span class="story-cat">好莱坞新片</span></div>
+          <h3>欧文·威尔逊确认回归《复仇者联盟 5：毁灭之日》，继续饰演莫比乌斯</h3>
+          <p>欧文·威尔逊向 GQ 证实已完成《复联 5》拍摄，他在《洛基》剧集中饰演的 TVA 探员莫比乌斯将首次在大银幕上与多位经典漫威角色同场飙戏。</p>
+          <div class="meta-line"><span>Variety Australia · 12-03</span><a class="ext-link" href="https://au.variety.com/2026/film/news/owen-wilson-mobius-return-avengers-doomsday-43169/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">03</span><span class="story-cat">行业风向</span></div>
+          <h3>莱恩·约翰逊表态：结束 Netflix《利刃出鞘》合作后，新片优先进院线</h3>
+          <p>导演莱恩·约翰逊在播客节目中称尚未敲定发行商，但“进电影院放映”是当前首要目标，他认为刷短视频让居家屏幕观影变得廉价，更珍视影院集体体验。</p>
+          <div class="meta-line"><span>Variety / Digg · 12-03</span><a class="ext-link" href="https://digg.com/entertainment/0tl0ca42" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">04</span><span class="story-cat">独立影奖</span></div>
+          <h3>第 36 届哥谭独立电影奖落幕：《The Invite》夺最佳影片，李沧东新作获两奖</h3>
+          <p>11 月 30 日纽约颁奖典礼上，《The Invite》摘得最佳影片，韩国导演李沧东新作《Possible Love》同斩两奖，兹维亚金采夫与简·申布伦并列最佳导演。</p>
+          <div class="meta-line"><span>Gotham Awards · 11-30</span><a class="ext-link" href="https://en.wikipedia.org/wiki/Gotham_Independent_Film_Awards_2026" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">05</span><span class="story-cat">奥斯卡前瞻</span></div>
+          <h3>Deadline 奥斯卡特刊封面聚焦卢卡·瓜达尼诺 AI 新片《Artificial》</h3>
+          <p>Deadline 12 月《AwardsLine》奥斯卡前瞻特刊深度探讨卢卡·瓜达尼诺人工智能题材新作《Artificial》，并推出朱丽安·摩尔、安妮·海瑟薇等影人专访。</p>
+          <div class="meta-line"><span>Deadline · 12-02</span><a class="ext-link" href="https://issuu.com/deadlinehollywood/docs/deadline_hollywood_-_awardsline_-_o_ec78a598219824?fr=sNjBlOTkzNDM0NjY" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">06</span><span class="story-cat">北美票房</span></div>
+          <h3>北美 12 月 1 日票房：《饥饿游戏：收获日出》12 天累计 2.397 亿美元领跑</h3>
+          <p>The Numbers 数据显示，《饥饿游戏：收获日出》周二单日再收 502 万美元稳居北美冠军，总票房逼近 2.4 亿美元，《Focker-in-Law》以 242 万美元居第二。</p>
+          <div class="meta-line"><span>The Numbers · 12-01</span><a class="ext-link" href="https://www.the-numbers.com/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">07</span><span class="story-cat">北美票房</span></div>
+          <h3>迪士尼《魔法秘境》感恩节全球收 5,700 万，北美全年票房冲刺百亿美元</h3>
+          <p>迪士尼原创动画《魔法秘境》北美 5 天开画 3,200 万美元、CinemaScore 获 A-；2026 北美全年票房同比涨 18.7%，业内预计《复联 5》首周末有望冲刺 2.7 亿美元。</p>
+          <div class="meta-line"><span>Main Street Mouse · 11-30</span><a class="ext-link" href="https://themainstreetmouse.com/2026/11/29/hexed-box-office-thanksgiving-weekend-32-million/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">08</span><span class="story-cat">跨界财报</span></div>
+          <h3>《超级马力欧银河大电影》热卖，拉动任天堂 IP 营收同比大增 87.9%</h3>
+          <p>日经中文网梳理日本游戏大厂上半财年财报指出，受《超级马力欧银河大电影》全球票房破 10 亿美元带动，任天堂 IP 相关收入大增至 627 亿日元。</p>
+          <div class="meta-line"><span>日经中文网 · 12-02</span><a class="ext-link" href="https://cn.nikkei.com/columnviewpoint/column/64936-2026-12-02-05-00-44.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">09</span><span class="story-cat">数字上线</span></div>
+          <h3>生存惊悚片《Whalefall》上线数字平台，乔什·布洛林与奥斯汀·艾布拉姆斯主演</h3>
+          <p>讲述潜水员寻找父亲遗骸时不慎被抹香鲸吞入腹中、必须在 45 分钟内极限逃生的惊悚片《Whalefall》本周正式结束院线窗口并登陆各大数字点播平台。</p>
+          <div class="meta-line"><span>CinemaWire / Digg · 12-01</span><a class="ext-link" href="https://digg.com/entertainment/iwucwuh8" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <article class="story" data-region="intl">
+          <div class="story-meta"><span class="story-num">10</span><span class="story-cat">海外新片</span></div>
+          <h3>传记片《我演洛基》与《暴戾夜 2》本周上映，史泰龙成名幕后搬上银幕</h3>
+          <p>彼得·法雷利执导的《我演洛基》重现 1976 年史泰龙坚持自编自演《洛基》的传奇往事；大卫·哈伯与克里斯汀·贝尔主演的圣诞动作喜剧《暴戾夜 2》同期上映。</p>
+          <div class="meta-line"><span>联合早报 · 12-03</span><a class="ext-link" href="https://www.zaobao.com.sg/entertainment/story20261203-10086291" target="_blank" rel="noopener noreferrer">原文 ↗</a></div>
+        </article>
+
+        <!-- Monochrome Data & Subscribe Boxes -->
+        <aside class="ref-box">
+          <div class="ref-title">
+            <span>2026 全球票房 Top 5</span>
+            <a class="ext-link" style="font-size:11px;font-family:sans-serif;" href="https://en.wikipedia.org/wiki/2026_in_film" target="_blank" rel="noopener noreferrer">数据来源 ↗</a>
+          </div>
+          <ol class="ref-list">
+            <li class="ref-row"><span><span class="mono-num">01</span>蜘蛛侠：全新之日</span><span>$25.24亿</span></li>
+            <li class="ref-row"><span><span class="mono-num">02</span>奥德赛 (The Odyssey)</span><span>$18.06亿</span></li>
+            <li class="ref-row"><span><span class="mono-num">03</span>玩具总动员 5</span><span>$11.50亿</span></li>
+            <li class="ref-row"><span><span class="mono-num">04</span>迈克尔 (Michael)</span><span>$10.29亿</span></li>
+            <li class="ref-row"><span><span class="mono-num">05</span>超级马力欧银河大电影</span><span>$10.13亿</span></li>
+          </ol>
+        </aside>
+
+        <aside class="ref-box">
+          <div class="ref-title">
+            <span>12 月内地观影日历</span>
+            <span style="font-size:11px;font-family:sans-serif;color:var(--ink-muted);">DEC 2026</span>
+          </div>
+          <ul class="ref-list">
+            <li class="ref-row"><span><span class="mono-num">12/04</span>《蔓延》/ 新版《悲惨世界》/《沙丘 2》重映</span></li>
+            <li class="ref-row"><span><span class="mono-num">12/05</span>《西游记之真假美猴王》</span></li>
+            <li class="ref-row"><span><span class="mono-num">12/10</span>《复仇者联盟 5》上海影迷盛典</span></li>
+            <li class="ref-row"><span><span class="mono-num">12/16</span>《复仇者联盟 5：毁灭之日》公映</span></li>
+            <li class="ref-row"><span><span class="mono-num">12/31</span>《沙丘 3》/《活久久》跨年上映</span></li>
+          </ul>
+        </aside>
+
+        <aside class="ref-box">
+          <div class="ref-title"><span>订阅《散场早报》</span></div>
+          <p style="font-size:12.5px;color:var(--ink-muted);">每日 07:00 精选国内 20 条 + 国外 10 条电影界要闻（静态演示框，接入邮件服务后即可自动投递）。</p>
+          <form class="subscribe-form" id="subscribeForm">
+            <input type="email" id="emailInput" placeholder="输入你的邮箱地址..." required />
+            <button type="submit">预约每日 07:00 投递</button>
+            <div class="subscribe-msg" id="subscribeMsg">已记录演示邮箱。</div>
+          </form>
+        </aside>
+      </section>
+    </main>
+
+    <div class="empty-state hidden" id="emptyState">
+      未检索到包含该关键词的电影资讯，请清空搜索框或切回“双栏对照 (30)”。
+    </div>
+
+    <footer>
+      <span>散场早报 · AFTER CREDITS DAILY</span>
+      <span>每日 07:00 出刊 · 国内 20 条 + 国外 10 条 · 每条资讯均附原始出处链接</span>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "反色暗房模式" : "恢复白底报刊";
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-group .btn-mono");
+    const stories = document.querySelectorAll(".story");
+    const columnsWrap = document.getElementById("columnsWrap");
+    const domesticCol = document.getElementById("domesticCol");
+    const intlCol = document.getElementById("intlCol");
+    const searchInput = document.getElementById("searchInput");
+    const countLabel = document.getElementById("countLabel");
+    const emptyState = document.getElementById("emptyState");
+    let currentFilter = "all";
+
+    function updateView() {
+      const q = searchInput.value.trim().toLowerCase();
+      let domCount = 0;
+      let intlCount = 0;
+
+      stories.forEach((el) => {
+        const region = el.dataset.region;
+        const matchRegion = currentFilter === "all" || region === currentFilter;
+        const matchText = !q || el.textContent.toLowerCase().includes(q);
+        const show = matchRegion && matchText;
+        el.classList.toggle("hidden", !show);
+        if (show) {
+          if (region === "domestic") domCount++;
+          else intlCount++;
+        }
+      });
+
+      const showDom = currentFilter !== "intl" && (domCount > 0 || !q);
+      const showIntl = currentFilter !== "domestic" && (intlCount > 0 || !q);
+
+      domesticCol.classList.toggle("hidden", !showDom);
+      intlCol.classList.toggle("hidden", !showIntl);
+      columnsWrap.classList.toggle("single-col", !(showDom && showIntl));
+
+      const total = domCount + intlCount;
+      countLabel.textContent = `当前显示 ${total} 条`;
+      emptyState.classList.toggle("hidden", total > 0);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        updateView();
+      });
+    });
+
+    searchInput.addEventListener("input", updateView);
+
+    const form = document.getElementById("subscribeForm");
+    const msg = document.getElementById("subscribeMsg");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      msg.style.display = "block";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
